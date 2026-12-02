@@ -7,11 +7,24 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import classification_report, confusion_matrix
 
-data_dir = Path(__file__).parent # we can change this later if we want to move the data into its own folder
+data_pattern = "Health_and_Personal_Care.part-*.jsonl"
+data_dirs = (
+    Path.cwd(),
+    Path.cwd() / "Health_and_Personal_Care",
+    Path.cwd() / "Machine_learning_project",
+    Path.cwd() / "Machine_learning_project" / "Health_and_Personal_Care",
+)
+data_files = []
+for data_dir in data_dirs:
+    data_files = sorted(data_dir.glob(data_pattern))
+    if data_files:
+        break
+if not data_files:
+    raise FileNotFoundError(f"No data files matching {data_pattern!r} found in {data_dir}")
 documents = []
 ratings = []
    
-for file_path in sorted(data_dir.glob("Health_and_Personal_Care.part-*.jsonl")):
+for file_path in data_files:
     with file_path.open(encoding="utf-8") as file:
         for line in file:
             review = json.loads(line)
