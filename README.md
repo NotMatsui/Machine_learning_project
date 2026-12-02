@@ -5,3 +5,9 @@ https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categori
 
 ## td-idf.py
 Combines review title and text for td-idf, also ignores any reviews with rating = 3
+
+## Health_and_Personal_Care folder
+stores the Amazone Health and Personal Care reviews in 6 seperate files due to githubs ristrictions on file size.
+
+## Project_Final_Report.ipynb
+Discussion and results.
